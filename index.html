@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vem ser ZT - Transforme seu Corpo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        line-height: 1.6;
+        color: #fff;
+        background-color: #000;
+        overflow-x: hidden;
+      }
+
+      /* Hero Section */
+      .hero {
+        height: 100vh;
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23222" width="1200" height="800"/><text x="600" y="400" text-anchor="middle" fill="%23666" font-size="40">FOTO DO TREINADOR</text></svg>');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+      }
+
+      .hero-content h1 {
+        font-size: clamp(3rem, 8vw, 8rem);
+        font-weight: bold;
+        color: #ff6b00;
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+        margin-bottom: 2rem;
+        animation: slideInUp 1s ease-out;
+      }
+
+      .hero-content p {
+        font-size: clamp(1.2rem, 3vw, 2rem);
+        margin-bottom: 3rem;
+        animation: slideInUp 1s ease-out 0.3s both;
+      }
+
+      /* Video Section */
+      .video-section {
+        padding: 5rem 2rem;
+        background: #111;
+        text-align: center;
+        position: relative;
+      }
+
+      .section-title {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        color: #ff6b00;
+        margin-bottom: 3rem;
+        text-align: center;
+      }
+
+      .video-container {
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(255, 107, 0, 0.3);
+      }
+
+      .video-placeholder {
+        width: 100%;
+        height: 450px;
+        background: #333;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: #666;
+        border: 2px dashed #666;
+      }
+
+      .whatsapp-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: #25d366;
+        color: white;
+        padding: 15px 25px;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        z-index: 10;
+      }
+
+      .whatsapp-btn:hover {
+        background: #128c7e;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+      }
+
+      /* Testimonials Section */
+      .testimonials {
+        padding: 5rem 2rem;
+        background: #000;
+      }
+
+      .testimonials-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .testimonial-card {
+        background: linear-gradient(135deg, #222 0%, #333 100%);
+        border-radius: 15px;
+        padding: 2rem;
+        text-align: center;
+        border: 2px solid #ff6b00;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .testimonial-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(255, 107, 0, 0.3);
+      }
+
+      .testimonial-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 107, 0, 0.1),
+          transparent
+        );
+        transform: rotate(45deg);
+        transition: all 0.5s ease;
+        opacity: 0;
+      }
+
+      .testimonial-card:hover::before {
+        animation: shine 0.8s ease-in-out;
+      }
+
+      .testimonial-video {
+        width: 100%;
+        height: 200px;
+        background: #444;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #888;
+        border: 1px dashed #666;
+      }
+
+      .testimonial-name {
+        font-size: 1.3rem;
+        color: #ff6b00;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+      }
+
+      .testimonial-text {
+        color: #ccc;
+        font-style: italic;
+        line-height: 1.6;
+      }
+
+      /* Before/After Section */
+      .before-after {
+        padding: 5rem 2rem;
+        background: #111;
+        overflow: hidden;
+      }
+
+      .carousel-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        position: relative;
+        height: 400px;
+      }
+
+      .carousel-track {
+        display: flex;
+        animation: scroll 20s linear infinite;
+      }
+
+      .carousel-item {
+        min-width: 300px;
+        height: 350px;
+        margin: 0 1rem;
+        background: #333;
+        border-radius: 15px;
+        position: relative;
+        overflow: hidden;
+        border: 2px solid #ff6b00;
+      }
+
+      .before-after-image {
+        width: 100%;
+        height: 80%;
+        background: #444;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #888;
+        font-size: 0.9rem;
+      }
+
+      .image-label {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(255, 107, 0, 0.9);
+        color: white;
+        text-align: center;
+        padding: 1rem;
+        font-weight: bold;
+      }
+
+      /* Contact Section */
+      .contact {
+        padding: 5rem 2rem;
+        background: #000;
+        text-align: center;
+      }
+
+      .contact-btn {
+        background: linear-gradient(45deg, #ff6b00, #ff8533);
+        color: white;
+        padding: 20px 40px;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.3rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        box-shadow: 0 5px 20px rgba(255, 107, 0, 0.4);
+      }
+
+      .contact-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(255, 107, 0, 0.6);
+        background: linear-gradient(45deg, #ff8533, #ffaa66);
+      }
+
+      /* Animations */
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      @keyframes shine {
+        0% {
+          opacity: 0;
+          transform: translateX(-100%) translateY(-100%) rotate(45deg);
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translateX(100%) translateY(100%) rotate(45deg);
+        }
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .hero {
+          height: 70vh;
+        }
+
+        .video-container {
+          margin: 0 1rem;
+        }
+
+        .video-placeholder {
+          height: 250px;
+        }
+
+        .whatsapp-btn {
+          top: 10px;
+          right: 10px;
+          padding: 10px 20px;
+          font-size: 0.9rem;
+        }
+
+        .testimonials-grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+
+        .testimonial-card {
+          padding: 1.5rem;
+        }
+
+        .carousel-item {
+          min-width: 250px;
+          height: 300px;
+        }
+
+        .contact-btn {
+          padding: 15px 30px;
+          font-size: 1.1rem;
+        }
+
+        .section-title {
+          margin-bottom: 2rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero-content p {
+          font-size: 1rem;
+        }
+
+        .video-placeholder {
+          height: 200px;
+          font-size: 1rem;
+        }
+
+        .testimonial-video {
+          height: 150px;
+        }
+
+        .carousel-item {
+          min-width: 200px;
+          height: 250px;
+        }
+      }
+
+      /* Tablet Specific */
+      @media (min-width: 768px) and (max-width: 1024px) {
+        .testimonials-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .carousel-item {
+          min-width: 280px;
+        }
+      }
+      /* ===== SOBRE MIM (ZT) – Estilos isolados ===== */
+      .about-zt {
+        background: #000; /* fundo preto */
+        color: #fff; /* letras brancas */
+        padding: clamp(3rem, 5vw, 6rem) 2rem;
+      }
+
+      .about-zt__container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.05fr 1.2fr; /* foto esquerda / texto direita */
+        gap: clamp(1.5rem, 3vw, 3rem);
+        align-items: center;
+      }
+
+      .about-zt__media {
+        margin: 0;
+        position: relative;
+        isolation: isolate;
+      }
+
+      .about-zt__media img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 16px;
+        border: 2px solid #ff6b00; /* aro laranja */
+        box-shadow: 0 12px 40px rgba(255, 107, 0, 0.25);
+        transform: translateZ(0);
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+      }
+
+      .about-zt__media img:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 55px rgba(255, 107, 0, 0.35);
+      }
+
+      .about-zt__content {
+        line-height: 1.7;
+      }
+
+      .about-zt__title {
+        color: #ff6b00; /* título laranja */
+        font-size: clamp(2rem, 4.5vw, 3.2rem);
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+      }
+
+      .about-zt__lead {
+        font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+        margin-bottom: 1rem;
+      }
+
+      .about-zt__content p + p {
+        margin-top: 0.9rem;
+      }
+
+      /* Badges/Destques */
+      .about-zt__badges {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1.25rem;
+        padding: 0;
+      }
+      .about-zt__badges li {
+        border: 1px solid #ff6b00;
+        color: #fff;
+        padding: 0.5rem 0.8rem;
+        border-radius: 999px;
+        font-size: 0.95rem;
+        letter-spacing: 0.2px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 107, 0, 0.12),
+          rgba(255, 107, 0, 0.05)
+        );
+        backdrop-filter: blur(2px);
+      }
+
+      /* Responsivo: empilha no mobile (foto em cima, texto embaixo) */
+      @media (max-width: 900px) {
+        .about-zt__container {
+          grid-template-columns: 1fr;
+        }
+        .about-zt__media {
+          order: -1; /* garante a foto primeiro no empilhamento */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hero Section -->
+    <section
+      class="hero"
+      style="background-image: url('bannerzion.img/zionbanner.jpg')"
+    >
+      <div class="hero-content">
+        <h1>VEM SER ZT</h1>
+        <p>Transforme seu corpo, transforme sua vida</p>
+      </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+      <h2 class="section-title">Conheça Meu Método</h2>
+      <div class="video-container">
+        <a
+          href="https://wa.me/5511999999999?text=Olá!%20Quero%20saber%20mais%20sobre%20o%20treinamento"
+          class="whatsapp-btn"
+          target="_blank"
+        >
+          📱 Saiba Mais
+        </a>
+        <div class="video-placeholder">
+          [VÍDEO DO TREINADOR AQUI]<br />
+          Substitua por: &lt;video controls&gt;&lt;source
+          src="video.mp4"&gt;&lt;/video&gt;
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+      <h2 class="section-title">Transformações Reais</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-video">[VÍDEO DEPOIMENTO 1]</div>
+          <div class="testimonial-name">Maria Silva</div>
+          <div class="testimonial-text">
+            "Perdi 15kg em 4 meses! O método do ZT realmente funciona. Mudou
+            minha vida completamente!"
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-video">[VÍDEO DEPOIMENTO 2]</div>
+          <div class="testimonial-name">João Santos</div>
+          <div class="testimonial-text">
+            "Ganhei massa muscular e perdi gordura ao mesmo tempo. Resultado
+            incrível em apenas 3 meses!"
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-video">[VÍDEO DEPOIMENTO 3]</div>
+          <div class="testimonial-name">Ana Costa</div>
+          <div class="testimonial-text">
+            "Nunca pensei que conseguiria. O ZT me deu a confiança e o método
+            certo para alcançar meus objetivos!"
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-video">[VÍDEO DEPOIMENTO 4]</div>
+          <div class="testimonial-name">Carlos Oliveira</div>
+          <div class="testimonial-text">
+            "Transformação completa! Não é só físico, é mental também. Recomendo
+            para todos!"
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SESSÃO: SOBRE MIM (ZT) ===== -->
+    <section id="sobre-mim" class="about-zt">
+      <div class="about-zt__container">
+        <!-- Foto à ESQUERDA -->
+        <figure class="about-zt__media">
+          <!-- Troque o src pela foto real do treinador -->
+          <img
+            src="bannerzion.img/zionn.jpg"
+            alt="Treinador ZT posando na academia"
+          />
+        </figure>
+
+        <!-- Texto à DIREITA -->
+        <div class="about-zt__content">
+          <h2 class="about-zt__title">Sobre mim</h2>
+
+          <p class="about-zt__lead">
+            Eu vivo transformação todos os dias. Sou um treinador que escolheu a
+            disciplina como estilo de vida e a
+            <strong>mudança de pessoas</strong> como missão. A cada treino, a
+            cada ajuste de postura, a cada “bora!” no momento certo, eu vejo
+            confiança nascer e limites sendo superados.
+          </p>
+
+          <p>
+            Gosto do simples que funciona: estratégia clara, constância e
+            acompanhamento de perto. Não vendo fórmula mágica — eu
+            <em>construo</em> resultado com você, passo a passo. Do primeiro
+            alongamento ao último minuto do cardio, eu estou junto, cobrando
+            quando precisa e comemorando cada conquista.
+          </p>
+
+          <p>
+            Se você entrar, entra pra fazer acontecer: eu vou te orientar,
+            ajustar técnica, organizar metas e te lembrar — nos dias bons e nos
+            dias difíceis — que
+            <strong>disciplina vence motivação</strong>. Seu corpo muda. Sua
+            mente muda. Sua vida acompanha.
+          </p>
+
+          <!-- Selos rápidos (opcional) -->
+          <ul class="about-zt__badges" aria-label="Diferenciais do treinador">
+            <li>Treinos personalizados</li>
+            <li>Acompanhamento próximo</li>
+            <li>Foco em resultado real</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before/After Carousel -->
+    <section class="before-after">
+      <h2 class="section-title">Antes & Depois</h2>
+      <div class="carousel-container">
+        <div class="carousel-track">
+          <div class="carousel-item">
+            <div class="before-after-image">ANTES/DEPOIS 1</div>
+            <div class="image-label">Transformação - 3 meses</div>
+          </div>
+          <div class="carousel-item">
+            <div class="before-after-image">ANTES/DEPOIS 2</div>
+            <div class="image-label">Resultado - 4 meses</div>
+          </div>
+          <div class="carousel-item">
+            <div class="before-after-image">ANTES/DEPOIS 3</div>
+            <div class="image-label">Evolução - 2 meses</div>
+          </div>
+          <div class="carousel-item">
+            <div class="before-after-image">ANTES/DEPOIS 4</div>
+            <div class="image-label">Mudança - 5 meses</div>
+          </div>
+          <div class="carousel-item">
+            <div class="before-after-image">ANTES/DEPOIS 5</div>
+            <div class="image-label">Progresso - 3 meses</div>
+          </div>
+          <div class="carousel-item">
+            <div class="before-after-image">ANTES/DEPOIS 6</div>
+            <div class="image-label">Resultado - 6 meses</div>
+          </div>
+          <!-- Duplicando para loop infinito -->
+          <div class="carousel-item">
+            <div class="before-after-image">ANTES/DEPOIS 1</div>
+            <div class="image-label">Transformação - 3 meses</div>
+          </div>
+          <div class="carousel-item">
+            <div class="before-after-image">ANTES/DEPOIS 2</div>
+            <div class="image-label">Resultado - 4 meses</div>
+          </div>
+          <div class="carousel-item">
+            <div class="before-after-image">ANTES/DEPOIS 3</div>
+            <div class="image-label">Evolução - 2 meses</div>
+          </div>
+          <div class="carousel-item">
+            <div class="before-after-image">ANTES/DEPOIS 4</div>
+            <div class="image-label">Mudança - 5 meses</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+      <h2 class="section-title">Pronto para Sua Transformação?</h2>
+      <a
+        href="https://wa.me/5511999999999?text=Olá!%20Quero%20começar%20minha%20transformação%20agora!"
+        class="contact-btn"
+        target="_blank"
+      >
+        🚀 QUERO ME TRANSFORMAR AGORA!
+      </a>
+    </section>
+
+    <script>
+      // Adiciona animações suaves ao scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.animation = "slideInUp 0.8s ease-out forwards";
+          }
+        });
+      }, observerOptions);
+
+      // Observa elementos para animação
+      document
+        .querySelectorAll(".testimonial-card, .section-title")
+        .forEach((el) => {
+          observer.observe(el);
+        });
+
+      // Efeito de hover nos cards de depoimento
+      document.querySelectorAll(".testimonial-card").forEach((card) => {
+        card.addEventListener("mouseenter", function () {
+          this.style.transform = "translateY(-10px) rotateY(5deg)";
+        });
+
+        card.addEventListener("mouseleave", function () {
+          this.style.transform = "translateY(0) rotateY(0)";
+        });
+      });
+
+      // Smooth scroll para links internos
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Adiciona efeito parallax no hero
+      window.addEventListener("scroll", function () {
+        const scrolled = window.pageYOffset;
+        const hero = document.querySelector(".hero");
+        if (hero) {
+          hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        }
+      });
+
+      // Prevenção de problemas com carrossel em dispositivos móveis
+      const carousel = document.querySelector(".carousel-track");
+      let isPaused = false;
+
+      carousel.addEventListener("mouseenter", () => {
+        carousel.style.animationPlayState = "paused";
+        isPaused = true;
+      });
+
+      carousel.addEventListener("mouseleave", () => {
+        carousel.style.animationPlayState = "running";
+        isPaused = false;
+      });
+
+      // Touch events para mobile
+      let touchStartX = 0;
+      carousel.addEventListener("touchstart", (e) => {
+        touchStartX = e.touches[0].clientX;
+        carousel.style.animationPlayState = "paused";
+      });
+
+      carousel.addEventListener("touchend", () => {
+        carousel.style.animationPlayState = "running";
+      });
+    </script>
+  </body>
+</html>
